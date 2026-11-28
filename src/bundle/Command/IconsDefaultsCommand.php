@@ -35,6 +35,7 @@ final class IconsDefaultsCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
+        $dryRun = $input->getOption('dry-run') === true;
         $given = 0;
         foreach ($this->scanner->scan() as $item) {
             if ($item['icon'] !== null) {
@@ -44,13 +45,13 @@ final class IconsDefaultsCommand extends Command
             if ($icon === null || !$this->sprite->has($icon)) {
                 continue;
             }
-            $io->writeln(sprintf(' %s %s "%s": %s', $input->getOption('dry-run') ? 'would give' : 'gave', $item['kind']->value, $item['identifier'], $icon));
-            if (!$input->getOption('dry-run')) {
+            $io->writeln(sprintf(' %s %s "%s": %s', $dryRun ? 'would give' : 'gave', $item['kind']->value, $item['identifier'], $icon));
+            if (!$dryRun) {
                 $this->registry->set($item['kind'], $item['identifier'], $icon, IconSource::Default);
             }
             ++$given;
         }
-        $io->success(sprintf('%d icon(s) %s.', $given, $input->getOption('dry-run') ? 'would be given' : 'given'));
+        $io->success(sprintf('%d icon(s) %s.', $given, $dryRun ? 'would be given' : 'given'));
 
         return Command::SUCCESS;
     }

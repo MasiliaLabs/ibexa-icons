@@ -1,5 +1,6 @@
+includes:
+    - vendor/masilia/ibexa-dev-tools/config/phpstan.neon
+
 parameters:
-    level: 5
     paths:
         - src
-    reportUnmatchedIgnoredErrors: true
