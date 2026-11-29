@@ -30,12 +30,13 @@ final class IconsListCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
+        $onlyMissing = $input->getOption('missing') === true;
         $items = array_values(array_filter(
             $this->scanner->scan(),
-            static fn (array $item): bool => !$input->getOption('missing') || $item['icon'] === null,
+            static fn (array $item): bool => !$onlyMissing || $item['icon'] === null,
         ));
         $rows = array_map(static fn (array $i): array => [$i['kind']->value, $i['identifier'], $i['name'], $i['group'], $i['icon'] ?? '-', $i['source']], $items);
-        if ($input->getOption('json')) {
+        if ($input->getOption('json') === true) {
             $output->writeln((string) json_encode(array_map(static fn (array $i): array => ['kind' => $i['kind']->value] + $i, $items), \JSON_PRETTY_PRINT | \JSON_UNESCAPED_SLASHES));
 
             return Command::SUCCESS;

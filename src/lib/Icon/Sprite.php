@@ -82,7 +82,8 @@ final class Sprite
     public function search(string $query, int $limit = 20): array
     {
         // One-letter words ("a") are in every name: they say nothing.
-        $words = array_values(array_filter(preg_split('/[^a-z0-9]+/', strtolower($query)) ?: [], static fn (string $word): bool => strlen($word) >= 2));
+        $parts = preg_split('/[^a-z0-9]+/', strtolower($query));
+        $words = array_values(array_filter($parts === false ? [] : $parts, static fn (string $word): bool => strlen($word) >= 2));
         if ($words === []) {
             return [];
         }

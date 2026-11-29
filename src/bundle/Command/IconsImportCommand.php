@@ -38,6 +38,7 @@ final class IconsImportCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
+        $dryRun = $input->getOption('dry-run') === true;
         $io = new SymfonyStyle($input, $output);
         $file = (string) $input->getArgument('file');
         if (!is_file($file)) {
@@ -57,7 +58,7 @@ final class IconsImportCommand extends Command
                 $skipped[] = sprintf('%s "%s": not in the repository', $kind->value, $identifier);
                 continue;
             }
-            if ($input->getOption('dry-run')) {
+            if ($dryRun) {
                 $io->writeln(sprintf(' would set %s "%s" to "%s"', $kind->value, $target, $icon));
                 ++$done;
                 continue;
@@ -72,7 +73,7 @@ final class IconsImportCommand extends Command
                 $skipped[] = sprintf('%s "%s": %s', $kind->value, $target, $e->getMessage());
             }
         }
-        $io->success(sprintf('%d icon(s) %s.', $done, $input->getOption('dry-run') ? 'would be imported' : 'imported'));
+        $io->success(sprintf('%d icon(s) %s.', $done, $dryRun ? 'would be imported' : 'imported'));
         if ($skipped !== []) {
             $io->section(sprintf('Skipped (%d)', count($skipped)));
             $io->listing($skipped);

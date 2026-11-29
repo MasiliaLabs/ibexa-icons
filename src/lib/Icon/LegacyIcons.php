@@ -22,7 +22,7 @@ final class LegacyIcons
         $found = [];
         foreach ((array) ($config['ibexa']['system'] ?? []) as $scope) {
             foreach ([[IconKind::Type, 'content_type'], [IconKind::Group, 'content_type_group']] as [$kind, $key]) {
-                foreach ((array) (($scope[$key] ?? null) ?: []) as $identifier => $settings) {
+                foreach (is_array($scope[$key] ?? null) ? $scope[$key] : [] as $identifier => $settings) {
                     $icon = is_array($settings) && is_string($settings['thumbnail'] ?? null) ? Sprite::iconOf($settings['thumbnail']) : null;
                     if ($icon !== null) {
                         $found[] = ['kind' => $kind, 'identifier' => (string) $identifier, 'icon' => $icon];

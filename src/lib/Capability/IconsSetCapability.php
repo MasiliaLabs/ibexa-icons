@@ -98,7 +98,9 @@ final class IconsSetCapability extends AbstractCapability
             }
             $icon = (string) ($entry['icon'] ?? '');
             if (!$this->sprite->has($icon)) {
-                return sprintf('icons[%d]: "%s" is not an icon of Ibexa. Closest: %s (icons.search finds more).', $i, $icon, implode(', ', $this->sprite->closest($icon)) ?: 'none');
+                $closest = $this->sprite->closest($icon);
+
+                return sprintf('icons[%d]: "%s" is not an icon of Ibexa. Closest: %s (icons.search finds more).', $i, $icon, $closest === [] ? 'none' : implode(', ', $closest));
             }
         }
 
