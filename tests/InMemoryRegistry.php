@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaIcons\Tests;
 
+use DateTimeImmutable;
 use Masilia\Contracts\IbexaIcons\IconEntry;
 use Masilia\Contracts\IbexaIcons\IconKind;
 use Masilia\Contracts\IbexaIcons\IconRegistry;
@@ -23,7 +24,7 @@ final class InMemoryRegistry implements IconRegistry
 
     public function find(IconKind $kind, string $identifier): ?IconEntry
     {
-        return $this->entries[$kind->value . ':' . $identifier] ?? null;
+        return $this->entries[$kind->value.':'.$identifier] ?? null;
     }
 
     public function all(): array
@@ -40,13 +41,13 @@ final class InMemoryRegistry implements IconRegistry
         if ($existing !== null && !$source->canReplace($existing->source)) {
             return false;
         }
-        $this->entries[$kind->value . ':' . $identifier] = new IconEntry($kind, $identifier, $icon, $source, new \DateTimeImmutable());
+        $this->entries[$kind->value.':'.$identifier] = new IconEntry($kind, $identifier, $icon, $source, new DateTimeImmutable());
 
         return true;
     }
 
     public function remove(IconKind $kind, string $identifier): void
     {
-        unset($this->entries[$kind->value . ':' . $identifier]);
+        unset($this->entries[$kind->value.':'.$identifier]);
     }
 }

@@ -13,10 +13,10 @@ use Psr\Cache\CacheItemPoolInterface;
 final class Sprite
 {
     /** Where the browser finds the sprite. */
-    public const PATH = '/bundles/ibexaadminuiassets/vendors/ids-assets/dist/img/all-icons.svg';
+    public const string PATH = '/bundles/ibexaadminuiassets/vendors/ids-assets/dist/img/all-icons.svg';
 
     /** Where the file is, relative to the project: the published copy, then the one of the package. */
-    private const FILES = [
+    private const array FILES = [
         '/public/bundles/ibexaadminuiassets/vendors/ids-assets/dist/img/all-icons.svg',
         '/vendor/ibexa/admin-ui-assets/src/bundle/Resources/public/vendors/ids-assets/dist/img/all-icons.svg',
     ];
@@ -33,7 +33,7 @@ final class Sprite
     /** The value of a `thumbnail` setting of Ibexa for an icon. */
     public static function thumbnail(string $icon): string
     {
-        return self::PATH . '#' . $icon;
+        return self::PATH.'#'.$icon;
     }
 
     /** The icon of a `thumbnail` setting (".../all-icons.svg#home" is "home"), or null when it is not a symbol reference. */
@@ -57,7 +57,7 @@ final class Sprite
         if ($file === null) {
             return $this->ids = [];
         }
-        $item = $this->cache->getItem('masilia_icons_sprite_' . md5($file . '|' . (string) filemtime($file)));
+        $item = $this->cache->getItem('masilia_icons_sprite_'.md5($file.'|'.(string) filemtime($file)));
         if ($item->isHit()) {
             return $this->ids = $item->get();
         }
@@ -132,8 +132,8 @@ final class Sprite
     private function file(): ?string
     {
         foreach (self::FILES as $relative) {
-            if (is_file($this->projectDir . $relative)) {
-                return $this->projectDir . $relative;
+            if (is_file($this->projectDir.$relative)) {
+                return $this->projectDir.$relative;
             }
         }
 

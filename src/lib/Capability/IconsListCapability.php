@@ -29,9 +29,9 @@ final class IconsListCapability extends AbstractCapability
     public function description(): string
     {
         return 'Lists every content type and every content type group of the repository: identifier, name, group, the icon it has now '
-            . '(null when it has none: Ibexa then shows a default icon) and where that icon comes from (admin: a person chose it; ai; import; '
-            . 'default; config: the YAML of the project; none). Use missing_only=true to get only those without an icon, then pick an icon for '
-            . 'each with icons.search and give it with icons.set.';
+            .'(null when it has none: Ibexa then shows a default icon) and where that icon comes from (admin: a person chose it; ai; import; '
+            .'default; config: the YAML of the project; none). Use missing_only=true to get only those without an icon, then pick an icon for '
+            .'each with icons.search and give it with icons.set.';
     }
 
     public function inputSchema(): array

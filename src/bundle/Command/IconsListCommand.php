@@ -12,7 +12,9 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'masilia:icons:list', description: 'List the content types and groups of the repository with their icon and where it comes from.')]
+#[AsCommand(name: 'masilia:icons:list', description: 'List the content types and groups of the repository with their icon and where it comes from.', help: <<<'TXT'
+    The icons of the YAML of the project are read in the scope of the siteaccess: run with --siteaccess=admin (the admin group) to see them as "config".
+    TXT)]
 final class IconsListCommand extends Command
 {
     public function __construct(private readonly ContentModelScanner $scanner)
@@ -24,8 +26,7 @@ final class IconsListCommand extends Command
     {
         $this
             ->addOption('missing', 'm', InputOption::VALUE_NONE, 'Only the types and groups that have no icon')
-            ->addOption('json', null, InputOption::VALUE_NONE, 'Print JSON')
-            ->setHelp('The icons of the YAML of the project are read in the scope of the siteaccess: run with --siteaccess=admin (the admin group) to see them as "config".');
+            ->addOption('json', null, InputOption::VALUE_NONE, 'Print JSON');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int

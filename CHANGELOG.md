@@ -5,6 +5,9 @@ All notable changes to `masilia/ibexa-icons` are documented here. The format fol
 ## [Unreleased]
 
 ### Changed
+- The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), and the CI checks both. No behaviour changes.
+
+### Changed
 - PHPStan runs at level 8 with the strict rules (the shared configuration of `masilia/ibexa-dev-tools`, a development dependency): console flags are compared with `=== true`, and three short ternaries are written out. No behaviour changes.
 
 ## [0.2.0] - 2026-11-26
