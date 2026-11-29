@@ -36,9 +36,9 @@ final class IconsSetCapability extends AbstractCapability
     public function description(): string
     {
         return 'Sets the icon of each content type or group in icons: a list of {kind, identifier, icon, reason}. kind is "type" or "group"; '
-            . 'identifier is the identifier of the type, or the name of the group, as icons.list gives it; icon must be a name returned by '
-            . 'icons.search; reason is a few words that say why it fits (shown for approval). An icon that a person chose in the admin is kept: '
-            . 'it is reported as skipped, not replaced. The icons show in the admin at once.';
+            .'identifier is the identifier of the type, or the name of the group, as icons.list gives it; icon must be a name returned by '
+            .'icons.search; reason is a few words that say why it fits (shown for approval). An icon that a person chose in the admin is kept: '
+            .'it is reported as skipped, not replaced. The icons show in the admin at once.';
     }
 
     public function inputSchema(): array
@@ -85,7 +85,7 @@ final class IconsSetCapability extends AbstractCapability
     {
         $existing = [];
         foreach ($this->scanner->scan() as $item) {
-            $existing[$item['kind']->value . ':' . $item['identifier']] = true;
+            $existing[$item['kind']->value.':'.$item['identifier']] = true;
         }
         foreach ((array) ($arguments['icons'] ?? []) as $i => $entry) {
             $kind = IconKind::tryFrom((string) ($entry['kind'] ?? ''));
@@ -93,7 +93,7 @@ final class IconsSetCapability extends AbstractCapability
                 return sprintf('icons[%d]: kind is "type" or "group".', $i);
             }
             $identifier = (string) ($entry['identifier'] ?? '');
-            if (!isset($existing[$kind->value . ':' . $identifier])) {
+            if (!isset($existing[$kind->value.':'.$identifier])) {
                 return sprintf('icons[%d]: there is no %s "%s" (icons.list gives the identifiers).', $i, $kind->value, $identifier);
             }
             $icon = (string) ($entry['icon'] ?? '');
@@ -112,7 +112,7 @@ final class IconsSetCapability extends AbstractCapability
         $rows = [];
         foreach ((array) ($arguments['icons'] ?? []) as $entry) {
             $reason = trim((string) ($entry['reason'] ?? ''));
-            $rows[] = [sprintf('%s %s', $entry['kind'] ?? '?', $entry['identifier'] ?? '?'), ($entry['icon'] ?? '?') . ($reason !== '' ? ' (' . $reason . ')' : '')];
+            $rows[] = [sprintf('%s %s', $entry['kind'] ?? '?', $entry['identifier'] ?? '?'), ($entry['icon'] ?? '?').($reason !== '' ? ' ('.$reason.')' : '')];
         }
 
         return new Preview(sprintf('Set %d icon(s)', count($rows)), $rows, ['An icon chosen by a person in the admin is kept.']);

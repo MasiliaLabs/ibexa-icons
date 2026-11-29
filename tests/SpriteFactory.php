@@ -12,10 +12,10 @@ final class SpriteFactory
 {
     public static function create(): Sprite
     {
-        $project = sys_get_temp_dir() . '/masilia-icons-' . bin2hex(random_bytes(4));
-        $dir = $project . '/public/bundles/ibexaadminuiassets/vendors/ids-assets/dist/img';
-        mkdir($dir, 0777, true);
-        copy(__DIR__ . '/fixtures/all-icons.svg', $dir . '/all-icons.svg');
+        $project = sys_get_temp_dir().'/masilia-icons-'.bin2hex(random_bytes(4));
+        $dir = $project.'/public/bundles/ibexaadminuiassets/vendors/ids-assets/dist/img';
+        mkdir($dir, 0o777, true);
+        copy(__DIR__.'/fixtures/all-icons.svg', $dir.'/all-icons.svg');
 
         return new Sprite($project, new ArrayAdapter());
     }

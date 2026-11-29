@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaIcons\Persistence;
 
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Masilia\Contracts\IbexaIcons\IconEntry;
 use Masilia\Contracts\IbexaIcons\IconKind;
@@ -17,7 +18,7 @@ use Psr\Cache\CacheItemPoolInterface;
 /** The registry in the database. All the icons are read once and kept in the cache until one is written. */
 final class DoctrineIconRegistry implements IconRegistry
 {
-    private const CACHE_KEY = 'masilia_icons_registry';
+    private const string CACHE_KEY = 'masilia_icons_registry';
 
     /** @var array<string, IconEntry>|null */
     private ?array $entries = null;
@@ -48,7 +49,7 @@ final class DoctrineIconRegistry implements IconRegistry
         if ($existing !== null && !$source->canReplace($existing->source)) {
             return false;
         }
-        $now = new \DateTimeImmutable();
+        $now = new DateTimeImmutable();
         $record = $this->entityManager->find(IconRecord::class, ['kind' => $kind->value, 'identifier' => $identifier]);
         if ($record === null) {
             $this->entityManager->persist(new IconRecord($kind->value, $identifier, $icon, $source->value, $now));
@@ -75,7 +76,7 @@ final class DoctrineIconRegistry implements IconRegistry
 
     private static function key(IconKind $kind, string $identifier): string
     {
-        return $kind->value . ':' . $identifier;
+        return $kind->value.':'.$identifier;
     }
 
     private function forget(): void
@@ -100,7 +101,7 @@ final class DoctrineIconRegistry implements IconRegistry
         }
         $entries = [];
         foreach ($item->get() as [$kind, $identifier, $icon, $source, $updatedAt]) {
-            $entry = new IconEntry(IconKind::from($kind), $identifier, $icon, IconSource::from($source), new \DateTimeImmutable($updatedAt));
+            $entry = new IconEntry(IconKind::from($kind), $identifier, $icon, IconSource::from($source), new DateTimeImmutable($updatedAt));
             $entries[self::key($entry->kind, $entry->identifier)] = $entry;
         }
 

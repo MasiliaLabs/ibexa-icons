@@ -26,7 +26,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/api/masilia/icons')]
 final class IconsApiController extends Controller
 {
-    public const ROUTE_PREFIX = 'masilia.ibexa_icons.api.';
+    public const string ROUTE_PREFIX = 'masilia.ibexa_icons.api.';
 
     public function __construct(
         private readonly IconRegistry $registry,
@@ -41,7 +41,7 @@ final class IconsApiController extends Controller
         $this->denyAccessUnlessGranted(new Attribute('masilia_icon', 'view'));
     }
 
-    #[Route('/data', name: self::ROUTE_PREFIX . 'data', methods: ['GET'])]
+    #[Route('/data', name: self::ROUTE_PREFIX.'data', methods: ['GET'])]
     public function data(): JsonResponse
     {
         return new JsonResponse([
@@ -52,7 +52,7 @@ final class IconsApiController extends Controller
         ]);
     }
 
-    #[Route('/{kind}/{identifier}', name: self::ROUTE_PREFIX . 'set', requirements: ['kind' => 'type|group', 'identifier' => '.+'], methods: ['PUT'])]
+    #[Route('/{kind}/{identifier}', name: self::ROUTE_PREFIX.'set', requirements: ['kind' => 'type|group', 'identifier' => \Symfony\Component\Routing\Requirement\Requirement::CATCH_ALL], methods: ['PUT'])]
     public function set(Request $request, string $kind, string $identifier): JsonResponse
     {
         $this->denyAccessUnlessGranted(new Attribute('masilia_icon', 'manage'));
@@ -71,7 +71,7 @@ final class IconsApiController extends Controller
         return new JsonResponse(['kind' => $kind->value, 'identifier' => $identifier, 'icon' => $icon, 'source' => IconSource::Admin->value]);
     }
 
-    #[Route('/{kind}/{identifier}', name: self::ROUTE_PREFIX . 'remove', requirements: ['kind' => 'type|group', 'identifier' => '.+'], methods: ['DELETE'])]
+    #[Route('/{kind}/{identifier}', name: self::ROUTE_PREFIX.'remove', requirements: ['kind' => 'type|group', 'identifier' => \Symfony\Component\Routing\Requirement\Requirement::CATCH_ALL], methods: ['DELETE'])]
     public function remove(string $kind, string $identifier): JsonResponse
     {
         $this->denyAccessUnlessGranted(new Attribute('masilia_icon', 'manage'));

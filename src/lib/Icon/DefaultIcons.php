@@ -12,7 +12,7 @@ use Masilia\Contracts\IbexaIcons\IconKind;
  */
 final class DefaultIcons
 {
-    public const TYPES = [
+    public const array TYPES = [
         'home_page' => 'home',
         'page' => 'layout',
         'site' => 'sites',
@@ -24,7 +24,7 @@ final class DefaultIcons
         'call_to_action' => 'cursor-clicked',
     ];
 
-    public const GROUPS = [
+    public const array GROUPS = [
         'Blocks' => 'folder',
         'Block items' => 'box-component',
         'Configurations' => 'settings',

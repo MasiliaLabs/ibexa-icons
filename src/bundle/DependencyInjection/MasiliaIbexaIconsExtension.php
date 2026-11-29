@@ -26,7 +26,7 @@ final class MasiliaIbexaIconsExtension extends Extension implements PrependExten
                     'MasiliaIbexaIcons' => [
                         'type' => 'attribute',
                         'is_bundle' => false,
-                        'dir' => __DIR__ . '/../../lib/Persistence/Entity',
+                        'dir' => __DIR__.'/../../lib/Persistence/Entity',
                         'prefix' => 'Masilia\IbexaIcons\Persistence\Entity',
                         'alias' => 'MasiliaIbexaIcons',
                     ],
@@ -37,14 +37,14 @@ final class MasiliaIbexaIconsExtension extends Extension implements PrependExten
         $container->prependExtensionConfig('bazinga_js_translation', ['active_domains' => ['masilia_ibexa_icons']]);
         $container->prependExtensionConfig('doctrine_migrations', [
             'migrations_paths' => [
-                'Masilia\\Bundle\\IbexaIcons\\Migrations' => __DIR__ . '/../Migrations',
+                'Masilia\\Bundle\\IbexaIcons\\Migrations' => __DIR__.'/../Migrations',
             ],
         ]);
     }
 
     public function load(array $configs, ContainerBuilder $container): void
     {
-        $loader = new YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
+        $loader = new YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
         $loader->load('services.yaml');
         // The capabilities of the assistant only when masilia/ibexa-ai is there to run them.
         if (interface_exists(Capability::class)) {

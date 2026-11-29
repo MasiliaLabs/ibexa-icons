@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaIcons\Persistence\Entity;
 
+use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 
 /** The icon of a content type or of a group (table masilia_icon). Read and written through IconRegistry. */
@@ -23,7 +24,7 @@ class IconRecord
         #[ORM\Column(length: 10)]
         public string $source,
         #[ORM\Column(name: 'updated_at', type: 'datetime_immutable')]
-        public \DateTimeImmutable $updatedAt,
+        public DateTimeImmutable $updatedAt,
     ) {
     }
 }

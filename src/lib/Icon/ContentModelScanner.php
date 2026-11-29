@@ -82,7 +82,7 @@ class ContentModelScanner
 
     private function fromConfig(IconKind $kind, string $identifier): ?string
     {
-        $parameter = $kind->parameterPrefix() . ($kind === IconKind::Group ? GroupSlug::of($identifier) : $identifier);
+        $parameter = $kind->parameterPrefix().($kind === IconKind::Group ? GroupSlug::of($identifier) : $identifier);
         if (!$this->configResolver->hasParameter($parameter)) {
             return null;
         }

@@ -20,7 +20,7 @@ use Masilia\IbexaIcons\Icon\Sprite;
  */
 final class RegistryIconConfigResolver implements ConfigResolverInterface
 {
-    private const DEFAULT_NAMESPACE = 'ibexa.site_access.config';
+    private const string DEFAULT_NAMESPACE = 'ibexa.site_access.config';
 
     private string $defaultNamespace = self::DEFAULT_NAMESPACE;
 

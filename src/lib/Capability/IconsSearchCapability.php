@@ -28,8 +28,8 @@ final class IconsSearchCapability extends AbstractCapability
     public function description(): string
     {
         return 'The Ibexa icon set has hundreds of icons named in English (home, calendar, user-add, file-text, folder, banner...). Give a few '
-            . 'words that describe what the content type is ("event calendar", "team member user") and get the best matching icon names, best '
-            . 'first. Try several searches and pick one icon per type or group; only the names returned here are valid for icons.set.';
+            .'words that describe what the content type is ("event calendar", "team member user") and get the best matching icon names, best '
+            .'first. Try several searches and pick one icon per type or group; only the names returned here are valid for icons.set.';
     }
 
     public function inputSchema(): array
