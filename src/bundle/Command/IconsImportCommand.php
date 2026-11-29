@@ -19,6 +19,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Yaml\Yaml;
 
+/** @internal */
 #[AsCommand(name: 'masilia:icons:import', description: 'Bring the icons of an Ibexa YAML file (content_type and content_type_group thumbnails) into the registry.')]
 final class IconsImportCommand extends Command
 {

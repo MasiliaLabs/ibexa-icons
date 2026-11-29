@@ -12,6 +12,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+/** @internal */
 #[AsCommand(name: 'masilia:icons:list', description: 'List the content types and groups of the repository with their icon and where it comes from.', help: <<<'TXT'
     The icons of the YAML of the project are read in the scope of the siteaccess: run with --siteaccess=admin (the admin group) to see them as "config".
     TXT)]

@@ -12,6 +12,8 @@ use Symfony\Component\Routing\Attribute\Route;
 /**
  * The icons page of the admin: a shell that loads a React application, which reads and writes through the JSON API
  * (see IconsApiController). Seen with masilia_icon/view; what it changes needs masilia_icon/manage.
+ *
+ * @internal
  */
 final class IconsController extends Controller
 {

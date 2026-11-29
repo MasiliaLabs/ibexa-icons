@@ -14,6 +14,7 @@ use Masilia\Contracts\IbexaIcons\IconSource;
 use Masilia\IbexaIcons\Icon\ContentModelScanner;
 use Masilia\IbexaIcons\Icon\Sprite;
 
+/** @internal */
 final class IconsSetCapability extends AbstractCapability
 {
     public function __construct(

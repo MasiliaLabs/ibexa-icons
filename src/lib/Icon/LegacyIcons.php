@@ -9,6 +9,8 @@ use Masilia\Contracts\IbexaIcons\IconKind;
 /**
  * Reads the icons out of the YAML that Ibexa uses (`ibexa.system.<scope>.content_type.<id>.thumbnail` and
  * `content_type_group.<id>.thumbnail`), to bring a project that has them into the registry.
+ *
+ * @internal
  */
 final class LegacyIcons
 {

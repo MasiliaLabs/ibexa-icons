@@ -16,6 +16,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+/** @internal */
 #[AsCommand(name: 'masilia:icons:defaults', description: 'Give the icons that the Masilia packages suggest to the types and groups that have none.')]
 final class IconsDefaultsCommand extends Command
 {

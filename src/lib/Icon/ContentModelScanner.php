@@ -13,6 +13,8 @@ use Masilia\IbexaIcons\Resolver\RegistryIconConfigResolver;
 /**
  * Every content type and every content type group of the repository, with the icon each one has and where it comes from:
  * the registry (admin, ai, import, default), the YAML of the project ("config"), or nothing ("none": Ibexa shows its default icon).
+ *
+ * @internal
  */
 class ContentModelScanner
 {
