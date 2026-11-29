@@ -7,7 +7,11 @@ namespace Masilia\IbexaIcons\Persistence\Entity;
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 
-/** The icon of a content type or of a group (table masilia_icon). Read and written through IconRegistry. */
+/**
+ * The icon of a content type or of a group (table masilia_icon). Read and written through IconRegistry.
+ *
+ * @internal
+ */
 #[ORM\Entity]
 #[ORM\Table(name: 'masilia_icon')]
 class IconRecord

@@ -9,6 +9,7 @@ use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\IbexaIcons\Icon\Sprite;
 
+/** @internal */
 final class IconsSearchCapability extends AbstractCapability
 {
     public function __construct(private readonly Sprite $sprite)

@@ -15,7 +15,11 @@ use Masilia\IbexaIcons\Icon\Sprite;
 use Masilia\IbexaIcons\Persistence\Entity\IconRecord;
 use Psr\Cache\CacheItemPoolInterface;
 
-/** The registry in the database. All the icons are read once and kept in the cache until one is written. */
+/**
+ * The registry in the database. All the icons are read once and kept in the cache until one is written.
+ *
+ * @internal
+ */
 final class DoctrineIconRegistry implements IconRegistry
 {
     private const string CACHE_KEY = 'masilia_icons_registry';

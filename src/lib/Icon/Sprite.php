@@ -9,6 +9,8 @@ use Psr\Cache\CacheItemPoolInterface;
 /**
  * The icons of Ibexa: the symbols of its SVG sprite. Only the name of a symbol is kept anywhere; the path of the sprite is here,
  * in one place, so that a change of path in Ibexa is one line.
+ *
+ * @internal
  */
 final class Sprite
 {

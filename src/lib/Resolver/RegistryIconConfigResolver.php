@@ -17,6 +17,8 @@ use Masilia\IbexaIcons\Icon\Sprite;
  * group that has no icon in the registry, so the YAML and `default-config` still answer for it.
  *
  * It replaces nothing: the resolvers of Ibexa that read icons are final, but they ask this chain.
+ *
+ * @internal
  */
 final class RegistryIconConfigResolver implements ConfigResolverInterface
 {

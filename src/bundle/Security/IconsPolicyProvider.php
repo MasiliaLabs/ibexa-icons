@@ -6,7 +6,11 @@ namespace Masilia\Bundle\IbexaIcons\Security;
 
 use Ibexa\Bundle\Core\DependencyInjection\Security\PolicyProvider\YamlPolicyProvider;
 
-/** Who may see the icons and who may change them, as Ibexa policies of the module "masilia_icon": given by role in the admin. */
+/**
+ * Who may see the icons and who may change them, as Ibexa policies of the module "masilia_icon": given by role in the admin.
+ *
+ * @internal
+ */
 final class IconsPolicyProvider extends YamlPolicyProvider
 {
     /** @return list<string> */

@@ -22,6 +22,8 @@ use Symfony\Component\Routing\Attribute\Route;
  * What the scripts of the icons page ask for, as JSON: the content types and groups with their icon, the icons of Ibexa to choose from,
  * and the two writes (choose an icon, take the choice back). Seen with masilia_icon/view, changed with masilia_icon/manage. A write
  * carries the CSRF token of the page in the X-CSRF-Token header (see CsrfTokenSubscriber).
+ *
+ * @internal
  */
 #[Route('/api/masilia/icons')]
 final class IconsApiController extends Controller

@@ -7,7 +7,11 @@ namespace Masilia\Bundle\IbexaIcons\Migrations;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 
-/** The icons of the content types and groups (masilia_icon). A table that exists is left as it is. */
+/**
+ * The icons of the content types and groups (masilia_icon). A table that exists is left as it is.
+ *
+ * @internal
+ */
 final class Version20261120000000 extends AbstractMigration
 {
     public function getDescription(): string

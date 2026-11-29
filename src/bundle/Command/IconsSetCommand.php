@@ -16,6 +16,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+/** @internal */
 #[AsCommand(name: 'masilia:icons:set', description: 'Give an icon (a symbol of the Ibexa icon set) to a content type or a group.')]
 final class IconsSetCommand extends Command
 {

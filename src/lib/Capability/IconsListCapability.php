@@ -10,6 +10,7 @@ use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\Contracts\IbexaIcons\IconKind;
 use Masilia\IbexaIcons\Icon\ContentModelScanner;
 
+/** @internal */
 final class IconsListCapability extends AbstractCapability
 {
     public function __construct(private readonly ContentModelScanner $scanner)

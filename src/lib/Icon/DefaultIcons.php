@@ -9,6 +9,8 @@ use Masilia\Contracts\IbexaIcons\IconKind;
 /**
  * The icons of the content types and groups that the Masilia packages create (the socle of masilia/ibexa-blocks and the groups of
  * its blocks). They are given by `masilia:icons:defaults` to what has no icon yet, as a choice of the lowest rank.
+ *
+ * @internal
  */
 final class DefaultIcons
 {
