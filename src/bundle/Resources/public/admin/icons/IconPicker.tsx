@@ -1,12 +1,7 @@
 import React, { useMemo, useState } from 'react';
 
-import { Dialog } from '@masilia-admin-kit/Dialog';
-import { IconSvg } from '@masilia-admin-kit/IconSvg';
+import { Dialog, FormError, IconSvg, Muted, SearchInput, Spinner } from '@masilia-admin-kit';
 import { Button } from '@masilia-admin-kit/ids';
-import { SearchInput } from '@masilia-admin-kit/SearchInput';
-import { Spinner } from '@masilia-admin-kit/Spinner';
-import { FormError } from '@masilia-admin-kit/FormError';
-import { Muted } from '@masilia-admin-kit/Layout';
 import { t } from './messages';
 import { page, searchIcons } from './pickerSearch';
 import type { ItemDto } from './types';

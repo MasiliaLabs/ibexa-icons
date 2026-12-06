@@ -1,13 +1,8 @@
 import React, { useMemo, useState } from 'react';
 
-import { FilterCard, FilterSelect } from '@masilia-admin-kit/FilterCard';
-import { IconButton } from '@masilia-admin-kit/IconButton';
-import { IconSvg } from '@masilia-admin-kit/IconSvg';
-import { notify } from '@masilia-admin-kit/notify';
-import { SearchInput } from '@masilia-admin-kit/SearchInput';
-import { DataTable, TableHeader } from '@masilia-admin-kit/Table';
-import type { Column } from '@masilia-admin-kit/Table';
-import { Muted } from '@masilia-admin-kit/Layout';
+import { DataTable, FilterCard, FilterSelect, IconButton, IconSvg, Muted, SearchInput, TableHeader } from '@masilia-admin-kit';
+import { notify } from '@masilia-admin-kit/lib';
+import type { Column } from '@masilia-admin-kit';
 import type { Api } from './api';
 import { IconPicker } from './IconPicker';
 import { t } from './messages';

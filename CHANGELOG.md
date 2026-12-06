@@ -4,18 +4,15 @@ All notable changes to `masilia/ibexa-icons` are documented here. The format fol
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
+First stable version. What a project can rely on, and what the next 1.x keep: the contracts (`src/contracts`), the configuration, the console commands (`masilia:icons:*`), the routes, the policies and the assistant capabilities (`icons.list`, `icons.search`, `icons.set`). The classes of `src/lib` and `src/bundle` are `@internal`. See [UPGRADE.md](UPGRADE.md) to move from 0.2.
+
 ### Changed
+- Requires `masilia/ibexa-admin-kit` `^1.0` (it was `^0.2`) and PHP `^8.3` (it was `>=8.3`, which also allowed PHP 9). Update the kit together with this package: `composer update masilia/ibexa-icons masilia/ibexa-admin-kit`, then rebuild the admin (`php bin/console ibexa:encore:compile`) and hard-reload the page. The admin scripts import the kit from its entry points; nothing changes on the page.
 - The classes of the library (`src/lib`) and of the bundle (`src/bundle`) are marked `@internal`, with the exception of the bundle class: what a project can rely on is the contracts, the configuration, the console commands, the routes and the Twig functions, as it always was. Nothing changes at run time.
-- The release workflow compares the version with the previous one (`roave/backward-compatibility-check`) and reports what it finds; it never stops a release.
-
-### Changed
-- PHPStan refuses an import of a class of another Masilia package (the rule of the layers of `masilia/ibexa-dev-tools` 0.2): a package uses another through its contracts. `masilia/ibexa-dev-tools` is `^0.2`.
-
-### Changed
-- The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), and the CI checks both. No behaviour changes.
-
-### Changed
-- PHPStan runs at level 8 with the strict rules (the shared configuration of `masilia/ibexa-dev-tools`, a development dependency): console flags are compared with `=== true`, and three short ternaries are written out. No behaviour changes.
+- The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` 1.0 (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), PHPStan runs at level 8 with the strict rules (console flags are compared with `=== true`, three short ternaries are written out) and refuses an import of a class of another Masilia package (a package uses another through its contracts). The tools come from Packagist (no `repositories` entry is left), the shared workflows are pinned to a tag, the tests of the admin scripts run against the kit that Composer resolves (not a clone of it), the imports of the kit are checked, and the comparison with the previous version (`roave/backward-compatibility-check`) now stops a release that breaks the API without saying so.
+- The development dependency on `masilia/ibexa-ai` stays `^3.0`; the package still only suggests it.
 
 ## [0.2.0] - 2026-11-26
 
@@ -44,7 +41,8 @@ All notable changes to `masilia/ibexa-icons` are documented here. The format fol
 - The page Admin > Icons: the content types and groups with their icon and its origin, filters, and a panel to choose an icon among those of Ibexa. Policies `masilia_icon/view` and `masilia_icon/manage`, JSON API under `/api/masilia/icons`, texts in English and French.
 - Assistant capabilities `icons.list`, `icons.search` and `icons.set` when `masilia/ibexa-ai` is installed. A choice made in the admin is never replaced by the assistant, an import or the defaults.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-icons/compare/0.2.0...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-icons/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/MasiliaLabs/ibexa-icons/compare/0.2.0...1.0.0
 [0.2.0]: https://github.com/MasiliaLabs/ibexa-icons/compare/0.1.2...0.2.0
 [0.1.2]: https://github.com/MasiliaLabs/ibexa-icons/compare/0.1.1...0.1.2
 [0.1.1]: https://github.com/MasiliaLabs/ibexa-icons/compare/0.1.0...0.1.1
