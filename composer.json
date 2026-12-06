@@ -24,20 +24,14 @@
         "security": "https://github.com/MasiliaLabs/ibexa-icons/security/policy"
     },
     "type": "ibexa-bundle",
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/MasiliaLabs/ibexa-dev-tools"
-        }
-    ],
     "require": {
-        "php": ">=8.3",
+        "php": "^8.3",
         "doctrine/doctrine-bundle": "^2.13",
         "doctrine/doctrine-migrations-bundle": "^3.4",
         "doctrine/orm": "^2.20 || ^3.0",
         "ibexa/admin-ui": "^5.0",
         "ibexa/core": "^5.0",
-        "masilia/ibexa-admin-kit": "^0.2",
+        "masilia/ibexa-admin-kit": "^1.0",
         "psr/cache": "^3.0",
         "symfony/config": "^7.4",
         "symfony/console": "^7.4",
@@ -54,7 +48,7 @@
     },
     "require-dev": {
         "masilia/ibexa-ai": "^3.0",
-        "masilia/ibexa-dev-tools": "^0.2",
+        "masilia/ibexa-dev-tools": "^1.0",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5",
         "symfony/cache": "^7.4"
@@ -84,7 +78,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "1.0.x-dev"
         }
     },
     "suggest": {
